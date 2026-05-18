@@ -1,320 +1,277 @@
 <!DOCTYPE html>
-<html>
-
-<html>
+<html lang="ca">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IONE</title>
-
-  <style>
-    body {
-    margin: 0;
-    font-family: 'Arial', sans-serif;
-    background: #f2f2f2;
-}
-
-/* HEADER */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: #111; /* NEGRO PRO */
-    color: white;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-}
-
-nav a {
-    margin: 0 15px;
-    text-decoration: none;
-    color: white;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #ff4d4d; /* ROJO AL PASAR */
-}
-
-/* BANNER */
-.banner {
-    height: 65vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                url('https://source.unsplash.com/1600x600/?fashion');
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-left: 60px;
-    color: white;
-}
-
-.banner h1 {
-    font-size: 50px;
-}
-
-.banner button {
-    margin-top: 20px;
-    width: 180px;
-    padding: 12px;
-    border: none;
-    background: #ff4d4d; /* ROJO */
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.banner button:hover {
-    background: #e60000;
-}
-
-/* SECCIONES */
-section {
-    padding: 50px;
-}
-
-h2 {
-    margin-bottom: 25px;
-    color: #111;
-}
-
-/* GRID */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
-    gap: 25px;
-}
-
-/* CARD */
-.card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: 0.3s;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-.card:hover {
-    transform: scale(1.05);
-}
-
-.card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-
-.card h3 {
-    margin: 10px;
-}
-
-.card p {
-    margin: 10px;
-    color: #ff4d4d; /* PRECIO EN ROJO */
-    font-weight: bold;
-}
-
-.card button {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    background: black;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.card button:hover {
-    background: #ff4d4d;
-}
-
-/* LOGIN */
-.login {
-    max-width: 350px;
-    margin: 60px auto;
-    padding: 30px;
-    background: white;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    border-radius: 10px;
-    text-align: center;
-}
-
-.login input {
-    width: 100%;
-    margin: 10px 0;
-    padding: 12px;
-    border: 1px solid #ccc;
-}
-
-.login button {
-    width: 100%;
-    padding: 12px;
-    background: #ff4d4d;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-.login button:hover {
-    background: #e60000;
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #111;
-    color: white;
-}
-  </style>
-
-  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IONE — Nova Col·lecció 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
 
-<header>
-    <div class="logo">IONE</div>
-
-    <nav>
-        <a href="#dona">Dona</a>
-        <a href="#home">Home</a>
-        <a href="#nens">Nens</a>
-        <a href="#nenes">Nenes</a>
-    </nav>
+<!-- HEADER -->
+<header id="top">
+    <div class="header-inner">
+        <div class="logo">IONE</div>
+        <nav>
+            <a href="#dona">Dona</a>
+            <a href="#home">Home</a>
+            <a href="#nens">Nens</a>
+            <a href="#nenes">Nenes</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="toggleCart()" aria-label="Cistella">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
 </header>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>La teva cistella</h3>
+        <button onclick="toggleCart()" class="close-btn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p class="cart-empty">La cistella és buida</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">Total: <span id="cartTotal">0€</span></div>
+        <button class="btn-primary" onclick="checkout()">Finalitzar compra</button>
+    </div>
+</aside>
 
 <!-- BANNER -->
 <section class="banner">
-    <h1>IONE</h1>
-    <p>Nova col·lecció 2026</p>
-    <button onclick="scrollToProducts()">Comprar ara</button>
+    <div class="banner-content">
+        <span class="banner-eyebrow">Nova Col·lecció</span>
+        <h1>2026</h1>
+        <p class="banner-sub">Elegància que transcendeix el temps</p>
+        <button class="btn-outline" onclick="scrollToProducts()">Descobrir ara</button>
+    </div>
+    <div class="banner-scroll-hint">
+        <span>↓</span>
+    </div>
 </section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+    <div class="marquee-track">
+        <span>Nova Col·lecció 2026</span>
+        <span class="dot">·</span>
+        <span>Enviament gratuït a partir de 150€</span>
+        <span class="dot">·</span>
+        <span>Dissenyat per tu</span>
+        <span class="dot">·</span>
+        <span>Nova Col·lecció 2026</span>
+        <span class="dot">·</span>
+        <span>Enviament gratuït a partir de 150€</span>
+        <span class="dot">·</span>
+        <span>Dissenyat per tu</span>
+        <span class="dot">·</span>
+        <span>Nova Col·lecció 2026</span>
+        <span class="dot">·</span>
+        <span>Enviament gratuït a partir de 150€</span>
+        <span class="dot">·</span>
+        <span>Dissenyat per tu</span>
+        <span class="dot">·</span>
+    </div>
+</div>
 
 <main>
 
 <!-- DONA -->
-<section id="dona">
-<h2>Dona</h2>
-<div class="grid">
-
-<div class="product">
-<img src="https://source.unsplash.com/400x400/?fashion,woman">
-<h3>Vestit elegant</h3>
-<p>89€</p>
-<button onclick="afegir()">Afegir</button>
-</div>
-
-<div class="product">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKH-D-Fkr2fEA0HIPIWcbWrykD3xjApTzmaw&s">
-<h3>Jaqueta moderna</h3>
-<p>120€</p>
-<button onclick="afegir()">Afegir</button>
-</div>
-
-</div>
+<section id="dona" class="category-section">
+    <div class="section-header">
+        <div class="section-line"></div>
+        <h2>Dona</h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="grid">
+        <div class="product fade-in">
+            <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Vestit elegant" loading="lazy">
+                <div class="product-overlay">
+                    <button class="btn-overlay" onclick="afegir('Vestit Elegant', 89)">Afegir a la cistella</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Vestit Elegant</h3>
+                <p class="price">89 €</p>
+            </div>
+        </div>
+        <div class="product fade-in">
+            <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Jaqueta moderna" loading="lazy">
+                <div class="product-overlay">
+                    <button class="btn-overlay" onclick="afegir('Jaqueta Moderna', 120)">Afegir a la cistella</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Jaqueta Moderna</h3>
+                <p class="price">120 €</p>
+            </div>
+        </div>
+        <div class="product fade-in">
+            <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600" alt="Abric de tardor" loading="lazy">
+                <div class="product-overlay">
+                    <button class="btn-overlay" onclick="afegir('Abric de Tardor', 195)">Afegir a la cistella</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Abric de Tardor</h3>
+                <p class="price">195 €</p>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- HOME (IMÁGENES TIPO ARMANI) -->
-<section id="home">
-<h2>Home</h2>
-<div class="grid">
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1521334884684-d80222895322">
-<h3>Jaqueta Premium</h3>
-<p>120€</p>
-<button onclick="afegir()">Afegir</button>
+<!-- EDITORIAL BREAK -->
+<div class="editorial-break">
+    <div class="editorial-text">
+        <span class="editorial-label">Filosofia</span>
+        <blockquote>"La moda és una forma d'art que portem."</blockquote>
+    </div>
 </div>
 
-<div class="product">
-<img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59">
-<h3>Camisa Elegant</h3>
-<p>75€</p>
-<button onclick="afegir()">Afegir</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1516826957135-700dedea698c">
-<h3>Americana Negra</h3>
-<p>150€</p>
-<button onclick="afegir()">Afegir</button>
-</div>
-
-</div>
+<!-- HOME -->
+<section id="home" class="category-section">
+    <div class="section-header">
+        <div class="section-line"></div>
+        <h2>Home</h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="grid">
+        <div class="product fade-in">
+            <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=600" alt="Jaqueta Premium" loading="lazy">
+                <div class="product-overlay">
+                    <button class="btn-overlay" onclick="afegir('Jaqueta Premium', 120)">Afegir a la cistella</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Jaqueta Premium</h3>
+                <p class="price">120 €</p>
+            </div>
+        </div>
+        <div class="product fade-in">
+            <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?w=600" alt="Camisa Elegant" loading="lazy">
+                <div class="product-overlay">
+                    <button class="btn-overlay" onclick="afegir('Camisa Elegant', 75)">Afegir a la cistella</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Camisa Elegant</h3>
+                <p class="price">75 €</p>
+            </div>
+        </div>
+        <div class="product fade-in">
+            <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?w=600" alt="Americana Negra" loading="lazy">
+                <div class="product-overlay">
+                    <button class="btn-overlay" onclick="afegir('Americana Negra', 150)">Afegir a la cistella</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Americana Negra</h3>
+                <p class="price">150 €</p>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- NENS -->
-<section id="nens">
-<h2>Nens</h2>
-<div class="grid">
-
-<div class="product">
-<img src="https://source.unsplash.com/400x400/?boy,clothes">
-<h3>Samarreta</h3>
-<p>25€</p>
-<button onclick="afegir()">Afegir</button>
-</div>
-
-</div>
-</section>
-
-<!-- NENES -->
-<section id="nenes">
-<h2>Nenes</h2>
-<div class="grid">
-
-<div class="product">
-<img src="https://source.unsplash.com/400x400/?girl,clothes">
-<h3>Vestit rosa</h3>
-<p>30€</p>
-<button onclick="afegir()">Afegir</button>
-</div>
-
-</div>
+<!-- NENS & NENES -->
+<section class="kids-section">
+    <div class="kids-grid">
+        <div id="nens" class="kids-col">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2>Nens</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="product fade-in">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600" alt="Samarreta" loading="lazy">
+                    <div class="product-overlay">
+                        <button class="btn-overlay" onclick="afegir('Samarreta Nens', 25)">Afegir a la cistella</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Samarreta</h3>
+                    <p class="price">25 €</p>
+                </div>
+            </div>
+        </div>
+        <div id="nenes" class="kids-col">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2>Nenes</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="product fade-in">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600" alt="Vestit rosa" loading="lazy">
+                    <div class="product-overlay">
+                        <button class="btn-overlay" onclick="afegir('Vestit Rosa', 30)">Afegir a la cistella</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Vestit Rosa</h3>
+                    <p class="price">30 €</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 </main>
 
 <!-- LOGIN -->
-<section class="login">
-<h2>Inicia sessió</h2>
-
-<input type="email" placeholder="Email">
-<input type="password" placeholder="Contrasenya">
-
-<button onclick="login()">Entrar</button>
-
-<select onchange="canviarIdioma(this.value)">
-<option value="ca">Català</option>
-<option value="es">Español</option>
-<option value="en">English</option>
-</select>
+<section class="login-section">
+    <div class="login-card">
+        <span class="login-eyebrow">Accés exclusiu</span>
+        <h2>Inicia sessió</h2>
+        <div class="input-group">
+            <input type="email" id="emailInput" placeholder=" " autocomplete="email">
+            <label>Email</label>
+        </div>
+        <div class="input-group">
+            <input type="password" id="passInput" placeholder=" " autocomplete="current-password">
+            <label>Contrasenya</label>
+        </div>
+        <button class="btn-primary" onclick="login()">Entrar</button>
+        <div class="login-divider"><span>o</span></div>
+        <select class="lang-select" onchange="idioma(this.value)">
+            <option value="ca">🌐 Català</option>
+            <option value="es">🌐 Español</option>
+            <option value="en">🌐 English</option>
+        </select>
+    </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-<p>© 2026 IONE | Dissenyat per tu</p>
+    <div class="footer-inner">
+        <div class="footer-logo">IONE</div>
+        <div class="footer-links">
+            <a href="#">Política de privacitat</a>
+            <a href="#">Condicions d'ús</a>
+            <a href="#">Contacte</a>
+        </div>
+        <p class="footer-copy">© 2026 IONE · Dissenyat per tu</p>
+    </div>
 </footer>
 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
 <script src="script.js"></script>
-
-  <script>
-    function afegir() {
-    alert("Producte afegit a la cistella 🛒");
-}
-
-function login() {
-    alert("Sessió iniciada");
-}
-
-function idioma(lang) {
-    alert("Idioma canviat a: " + lang);piD9DS<I
-}
-  </script>
 </body>
 </html>
